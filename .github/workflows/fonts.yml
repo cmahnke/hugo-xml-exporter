@@ -54,7 +54,7 @@ jobs:
         run: |
           ./tools/fop-font-list -c conf/fonts.xconf runner-fonts.pdf
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: font-report
           path: runner-fonts.pdf
