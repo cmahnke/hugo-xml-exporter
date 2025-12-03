@@ -14,7 +14,7 @@ jobs:
   fonts:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           submodules: true
 
@@ -22,13 +22,13 @@ jobs:
         run: |
           sudo apt-get install -y curl default-jre
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           repository: 'cmahnke/projektemacher-base'
           path: 'projektemacher-base'
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6.0.0
+        uses: actions/setup-node@v6.1.0
         with:
           check-latest: true
           node-version: 'lts/*'
@@ -54,7 +54,7 @@ jobs:
         run: |
           ./tools/fop-font-list -c conf/fonts.xconf runner-fonts.pdf
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: font-report
           path: runner-fonts.pdf
